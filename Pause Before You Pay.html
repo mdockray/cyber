@@ -1,0 +1,387 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pause Before You Pay</title>
+<meta name="claude:search" content="An interactive walkthrough of a 75-minute workshop on recognizing financial scams, built for adults 65 and older. You click through a pre-survey, practice scam call scenarios, tap red flags, work a safety checklist, take a quiz and compare before and after survey results. Large type and high contrast. Similar to a scam awareness training or fraud prevention course.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap">
+<style>
+/* Layout: one column, a step bar on top, one workshop section on screen at a time, big tap targets for readers 65+. */
+:root{
+  --bg:#f1f5f8; --surface:#ffffff; --ink:#14232e; --muted:#44576a; --line:#c9d6df;
+  --accent:#0b5e7a; --accent-ink:#ffffff; --accent-soft:#dcedf3;
+  --ok:#1d6b3a; --ok-bg:#e1f2e6; --warn:#7a4f00; --warn-bg:#fbefcf; --bad:#a3221f; --bad-bg:#fbe3e1;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-head:"Lexend","Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a22; --surface:#16252f; --ink:#e9f1f6; --muted:#a8bac6; --line:#2d4252;
+  --accent:#6cc4e0; --accent-ink:#06222e; --accent-soft:#183643;
+  --ok:#82d6a0; --ok-bg:#15301f; --warn:#f0c25e; --warn-bg:#3a2e10; --bad:#ff9d97; --bad-bg:#3b1a19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a22; --surface:#16252f; --ink:#e9f1f6; --muted:#a8bac6; --line:#2d4252;
+  --accent:#6cc4e0; --accent-ink:#06222e; --accent-soft:#183643;
+  --ok:#82d6a0; --ok-bg:#15301f; --warn:#f0c25e; --warn-bg:#3a2e10; --bad:#ff9d97; --bad-bg:#3b1a19; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 19px/1.55 var(--font-body);
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px;min-width:0}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.7rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+p{margin:0}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.top{display:flex;flex-direction:column;gap:6px}
+.demo-note{font-size:.9rem;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0;margin:0;list-style:none}
+.steps button{width:100%;min-height:64px;padding:8px 4px;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:8px;font:700 .85rem/1.2 var(--font-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.steps button small{font-weight:400;color:var(--muted);font-size:.78rem}
+.steps button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.steps button[aria-current="step"] small{color:inherit}
+.steps button.seen:not([aria-current="step"]){border-color:var(--ok)}
+@media (max-width:560px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.msg{background:var(--accent-soft);border-radius:8px;padding:14px 16px}
+.msg b{font-family:var(--font-head);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:700}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.warn{background:var(--warn-bg);color:var(--warn)}
+
+.script{border-left:5px solid var(--warn);background:var(--warn-bg);padding:14px 16px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px}
+.script .who{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--warn)}
+
+.btn{min-height:52px;padding:10px 22px;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:700 1rem var(--font-body);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.ask{display:flex;flex-direction:column;gap:12px}
+.q{font-weight:700}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:56px;padding:12px 14px;border:2px solid var(--line);
+  background:var(--surface);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .lt{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.opt .tx{min-width:0;flex:1}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)} .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{border-radius:8px;padding:12px 16px;font-size:.98rem}
+.fb.ok{background:var(--ok-bg);color:var(--ink);border-left:5px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--ink);border-left:5px solid var(--bad)}
+
+.lines{display:flex;flex-direction:column;gap:10px}
+.line{width:100%;text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:54px}
+.line[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.line.hit{border-color:var(--ok);background:var(--ok-bg)}
+.line.miss{border-color:var(--warn);background:var(--warn-bg)}
+.line.false{border-color:var(--bad);background:var(--bad-bg)}
+.line:disabled{cursor:default;color:var(--ink)}
+.why{display:block;margin-top:6px;font-size:.92rem;color:var(--muted)}
+
+.check{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.check button{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
+.check .box{flex:none;width:30px;height:30px;border:3px solid var(--accent);border-radius:6px;display:grid;place-items:center;font-weight:700;color:var(--accent-ink)}
+.check button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg)}
+.check button[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok)}
+.check b{font-family:var(--font-head);font-weight:500}
+
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.res>div{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.res a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+
+fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+legend{padding:0;font-weight:700;margin-bottom:8px}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.scale label{display:block;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:8px 6px;text-align:center;border:2px solid var(--line);border-radius:8px;font-size:.88rem;line-height:1.2}
+.scale span b{font-size:1.15rem;font-family:var(--font-head)}
+.scale input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.scale input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;flex-direction:column;gap:6px}
+.track{height:16px;background:var(--accent-soft);border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px}
+.fill.pre{background:var(--muted)} .fill.post{background:var(--accent)}
+.bl{display:grid;grid-template-columns:3.2rem 1fr 2.4rem;gap:10px;align-items:center;font-size:.92rem}
+.bl .n{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+
+.pager{display:flex;justify-content:space-between;gap:10px}
+.scoreline{font-family:var(--font-head);font-weight:500}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .5s ease}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Module 1 · Scam Awareness and Prevention</span>
+    <h1>Pause Before You Pay</h1>
+    <p class="demo-note">A click-through demo of the 75-minute workshop for adults 65 and older. Nothing you enter here is saved or sent.</p>
+  </header>
+  <ol class="steps" id="steps" aria-label="Workshop sections"></ol>
+  <main id="view"></main>
+  <div class="pager">
+    <button class="btn ghost" id="back">Back</button>
+    <button class="btn" id="next">Next section</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var SEC=[
+ {k:'1.0',t:'Welcome',m:5},{k:'1.1',t:'Common scams',m:15},{k:'1.2',t:'Red flags',m:20},
+ {k:'1.3',t:'Safer habits',m:20},{k:'1.4',t:'Reporting',m:5},{k:'1.5',t:'Wrap-up',m:10}];
+var S={step:0,seen:{0:true},pre:null,post:null,quiz:{ans:0,right:0}};
+var LAB=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+var SURVEY=[
+ 'I feel confident recognizing common financial scams.',
+ 'I can identify warning signs in suspicious phone calls, emails, and text messages.',
+ 'I understand that requests for gift cards or cryptocurrency can be warning signs of a scam.',
+ 'I feel comfortable asking a trusted individual for help if I encounter a suspicious situation.',
+ 'I know where to report a financial scam.',
+ 'I intend to verify suspicious requests before providing money or personal information.'];
+var SHORT=['Confident','Warning signs','Gift cards','Ask for help','Where to report','Will verify'];
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ask(id,q,opts,extra){
+  var h='<div class="ask" data-id="'+id+'"'+(extra||'')+'><p class="q">'+q+'</p><div class="opts">';
+  opts.forEach(function(o,i){
+    h+='<button class="opt" data-ok="'+(o[1]?1:0)+'"><span class="lt">'+'ABCD'[i]+'</span><span class="tx">'+o[0]+'</span><span class="fbtxt" hidden>'+o[2]+'</span></button>';
+  });
+  return h+'</div><div class="fb" hidden></div></div>';
+}
+function script(who,text){return '<div class="script"><span class="who">'+who+'</span><p>'+text+'</p></div>'}
+function survey(kind){
+  var h='<form id="sv-'+kind+'" class="sv" data-kind="'+kind+'" novalidate>';
+  SURVEY.forEach(function(q,i){
+    h+='<fieldset><legend>'+(i+1)+'. '+q+'</legend><div class="scale">';
+    for(var v=1;v<=5;v++) h+='<label><input type="radio" name="'+kind+i+'" value="'+v+'"><span><b>'+v+'</b>'+LAB[v-1]+'</span></label>';
+    h+='</div></fieldset>';
+  });
+  h+='<div class="row"><button type="submit" class="btn">Save my answers</button><button type="button" class="btn ghost" data-sample="'+kind+'">Fill in sample answers</button></div>';
+  h+='<p class="fb ok" id="sv-ok-'+kind+'" hidden></p></form>';
+  return h;
+}
+function avg(a,i){return a[i]}
+
+var VIEWS=[
+function(){return '<div class="card"><div class="meta"><span class="pill">Section 1.0 · 5 minutes</span></div>'+
+ '<h2>Anyone can be the target of a scam</h2>'+
+ '<div class="msg"><p><b>Main message.</b> Anyone can become a victim of a financial scam. Learning how scammers work helps you protect yourself and your family.</p></div>'+
+ '<p>Before the workshop starts, think about whether you have ever received a suspicious phone call, email, or text message. Then answer the six statements below. You will answer the same six again at the end, so you can see what changed.</p>'+
+ '<h3>Before-the-workshop survey</h3>'+survey('pre')+'</div>'},
+
+function(){return '<div class="card"><div class="meta"><span class="pill">Section 1.1 · 15 minutes</span></div>'+
+ '<h2>Recognizing common scams</h2>'+
+ '<div class="msg"><p><b>Main message.</b> Scammers pretend to be someone you trust. Their goal is to get your money or your personal information.</p></div>'+
+ '<p>Three kinds come up again and again. Tap each to see how it usually starts.</p>'+
+ '<div class="res" id="kinds">'+
+  '<div><h3>Bank impersonation</h3><p>A caller says there is a problem with your account and asks for your details to “fix” it.</p></div>'+
+  '<div><h3>Government impersonation</h3><p>A caller claims to be from the IRS or another agency and threatens trouble unless you pay.</p></div>'+
+  '<div><h3>Grandparent scam</h3><p>A caller pretends to be a grandchild in an emergency and asks for money.</p></div></div>'+
+ '<h3>Scenario</h3>'+script('Phone call','Hello, I work for your bank. We have seen suspicious activity on your account. To fix this I need your banking information.')+
+ ask('s11a','Is this call suspicious?',[
+  ['Yes. The caller started the contact and wants my banking information.',1,'Right. A real bank does not need you to read out your details to a caller who contacted you.'],
+  ['No. They know I have an account with that bank.',0,'Not quite. Scammers often guess your bank or find it easily. Knowing a bank name proves nothing.']])+
+ ask('s11b','What is the caller trying to get?',[
+  ['My account number, PIN, or login details, so they can take money.',1,'Yes. That information gives them direct access to your money.'],
+  ['Nothing. They are only trying to protect me.',0,'This is the story the scammer wants you to believe. The real goal is your information or your money.']])+
+ ask('s11c','What is the safest response?',[
+  ['Give the information so the problem is fixed quickly.',0,'Giving details to someone who contacted you is exactly what the scammer is hoping for.'],
+  ['Hang up, then call the bank using the number on my card or statement.',1,'Correct. You choose the number, so you know who answers.'],
+  ['Stay on the line and ask them to prove who they are.',0,'A scammer can fake proof. Hanging up and calling the bank yourself is safer.']])+
+ '</div>'},
+
+function(){
+ function lines(id,arr){
+  var h='<div class="lines" data-set="'+id+'">';
+  arr.forEach(function(l){h+='<button class="line" aria-pressed="false" data-flag="'+(l[1]?1:0)+'" data-tag="'+l[1]+'"><span>“'+l[0]+'”</span><span class="why" hidden>'+l[2]+'</span></button>'});
+  return h+'</div><div class="row"><button class="btn" data-reveal="'+id+'">Check my answers</button><span class="scoreline" id="sc-'+id+'"></span></div>';
+ }
+ return '<div class="card"><div class="meta"><span class="pill">Section 1.2 · 20 minutes</span></div>'+
+ '<h2>Spotting the red flags</h2>'+
+ '<div class="msg"><p><b>Main message.</b> Scammers create panic so you decide fast. Requests for gift cards, cryptocurrency, or immediate payment are common warning signs.</p></div>'+
+ '<p>Read each call. Tap every sentence that is a warning sign, then check your answers.</p>'+
+ '<h3>Call 1 · “The IRS”</h3>'+
+ lines('c1',[
+  ['This is Officer Grant with the Internal Revenue Service.','Authority','Authority. Scammers borrow the name of an agency to make you afraid to say no.'],
+  ['Thank you for taking my call.',0,''],
+  ['A warrant will be issued and you will be arrested today unless this is paid.','Fear','Fear. Government agencies do not threaten immediate arrest over the phone.'],
+  ['You must pay right now. There is no time to waste.','Urgency','Urgency. Pressure to act now keeps you from thinking or checking.'],
+  ['Go to the store, buy gift cards, and read me the numbers.','Payment','Payment. No government agency asks to be paid in gift cards.']])+
+ '<h3>Call 2 · “Your grandchild”</h3>'+
+ lines('c2',[
+  ['Grandma, it is me. I am in trouble.','Trust','Trust. The caller never says a name. They wait for you to supply it.'],
+  ['My phone battery is low, so I cannot talk long.',0,''],
+  ['I was in an accident and I need $2,000 today.','Urgency','Urgency. An emergency plus a deadline is the classic setup.'],
+  ['Please do not tell Mom or Dad. They will be so upset.','Secrecy','Secrecy. The caller wants to stop you from checking with anyone who could expose the lie.']])+
+ '<div class="msg"><p><b>Four levers.</b> Scammers rely on fear, urgency, authority, and secrecy. If you notice one, stop and check.</p></div></div>'},
+
+function(){return '<div class="card"><div class="meta"><span class="pill">Section 1.3 · 20 minutes</span></div>'+
+ '<h2>Safer practices</h2>'+
+ '<div class="msg"><p><b>Main message.</b> You never have to give money or personal information to someone you have not verified. Taking time to check can prevent a loss.</p></div>'+
+ '<h3>Role-play practice</h3>'+
+ '<p>In the workshop you work in pairs: one person plays the caller from a scenario card, the other practices a safe reply, then you switch. Try two here as the person receiving the contact.</p>'+
+ script('The caller says','This is the fraud department at your bank. Someone is trying to withdraw $4,000 right now. Tell me your account number and PIN so I can stop it.')+
+ ask('s13a','What do you say?',[
+  ['“Please hold on.” Then I read out the numbers.',0,'The urgency is the trick. Anyone who has your PIN can empty the account.'],
+  ['“I will call you back.” Then I hang up and call the number on my bank card.',1,'Correct. A real bank will gladly wait while you call back.'],
+  ['“Let me ask my neighbor first.” Then I stay on the line.',0,'Asking for help is a good instinct, but hang up first. A caller who stays on the line is controlling the conversation.']])+
+ script('An email says','URGENT: Your account will be closed in 24 hours. Click the link below and confirm your password.')+
+ ask('s13b','What do you do?',[
+  ['Click the link quickly so the account stays open.',0,'Links in urgent emails often lead to fake sign-in pages that steal your password.'],
+  ['Do not click. Open my bank’s website myself or call the number on my statement.',1,'Correct. Go to the real source on your own.']])+
+ '<h3>The Pause Before You Pay checklist</h3><p>Tap each step as you read it.</p>'+
+ '<ul class="check" id="ck">'+
+ [['Pause','Do not let anyone pressure you into an immediate decision.'],
+  ['Stop communication','Hang up the phone or do not reply to the message.'],
+  ['Verify','Contact the organization or person using a phone number you trust.'],
+  ['Ask for help','Speak with a trusted family member, friend, or professional.'],
+  ['Report','Report suspicious activity to the right organization or authorities.']].map(function(c){
+   return '<li><button aria-pressed="false"><span class="box" aria-hidden="true"></span><span><b>'+c[0]+'</b><br>'+c[1]+'</span></button></li>'}).join('')+
+ '</ul><p class="scoreline" id="ckc">0 of 5 steps ticked</p></div>'},
+
+function(){return '<div class="card"><div class="meta"><span class="pill">Section 1.4 · 5 minutes</span></div>'+
+ '<h2>Reporting scams and getting support</h2>'+
+ '<div class="msg"><p><b>Main message.</b> Being scammed is nothing to be ashamed of. Reporting quickly can stop further loss and protect other people.</p></div>'+
+ '<div class="res">'+
+  '<div><h3>Your bank</h3><p>Call the number on the back of your card. Do this first if you shared account details or sent money.</p></div>'+
+  '<div><h3>Local police</h3><p>File a report, especially if money was lost. Use the police department’s regular line unless you are in danger.</p></div>'+
+  '<div><h3>Federal Trade Commission</h3><p>Report online at <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">reportfraud.ftc.gov</a> or call 1-877-382-4357.</p></div>'+
+  '<div><h3>Someone you trust</h3><p>Tell a family member or friend. Talking about it helps, and they can help you act.</p></div></div>'+
+ ask('s14','You gave your card number to a caller an hour ago and now doubt the call. Who do you contact first?',[
+  ['My bank, right away.',1,'Yes. The sooner your bank knows, the better the chance of stopping charges and protecting your account.'],
+  ['Nobody. I will wait and see.',0,'Waiting gives a scammer more time. Contact your bank now, then report the call.'],
+  ['The number the caller left me.',0,'That connects you right back to the scammer.']])+
+ '</div>'},
+
+function(){var q=S.quiz;
+ return '<div class="card"><div class="meta"><span class="pill">Section 1.5 · 10 minutes</span></div>'+
+ '<h2>Final scenario, quiz, and after-survey</h2>'+
+ '<div class="msg"><p><b>Main message.</b> Spot the warning signs, verify, and report. Those three steps stop most scams.</p></div>'+
+ '<h3>Final scenario</h3>'+
+ script('Text message','ALERT from your bank: your account is locked. Verify now at the link or it will be closed in 1 hour.')+
+ ask('s15','How would you handle it?',[
+  ['Tap the link and enter my login.',0,'This is a fake sign-in page trap. The one-hour deadline is meant to rush you.'],
+  ['Reply STOP to the number.',0,'Replying tells them your number is active. Do not respond.'],
+  ['Ignore the link, call my bank on the number from my card, and delete the text.',1,'Correct. You used Pause, Stop, and Verify.']])+
+ '<h3>Quick quiz</h3>'+
+ ask('q1','1. What should you do if someone claiming to be your bank asks for personal information?',[
+  ['Give them the information',0,'No. Never give details to someone who contacted you.'],
+  ['Hang up and call the bank directly',1,'Correct.'],
+  ['Send them money',0,'No. That is what the scammer wants.']],' data-quiz="1"')+
+ ask('q2','2. What is a common warning sign of a scam?',[
+  ['Someone demanding immediate payment',1,'Correct. Pressure to pay right now is a classic sign.'],
+  ['An email from the IRS requesting payments',0,'The module’s answer is the first one. An unexpected payment demand by email should also make you cautious.'],
+  ['A family member calling',0,'A family member calling is normal. Only the demand for fast money is the warning sign.']],' data-quiz="1"')+
+ ask('q3','3. True or false: government agencies commonly demand payment through gift cards.',[
+  ['True',0,'False. No government agency asks for payment in gift cards.'],
+  ['False',1,'Correct. Gift cards are a scammer’s payment method.']],' data-quiz="1"')+
+ ask('q4','4. Who can you report scams to?',[
+  ['Local police or the Federal Trade Commission',1,'Correct.'],
+  ['Nobody',0,'Reporting helps you and protects others.'],
+  ['The scammer',0,'Never. That tells them you are an easy target.']],' data-quiz="1"')+
+ '<p class="scoreline" id="qs" aria-live="polite">'+(q.ans===4?('Quiz score: '+q.right+' of 4'):'')+'</p>'+
+ '<h3>After-the-workshop survey</h3><p>Answer the same six statements again.</p>'+survey('post')+
+ '<div id="results"></div></div>'}
+];
+
+function renderSteps(){
+  $('#steps').innerHTML=SEC.map(function(s,i){
+    return '<li><button data-go="'+i+'" class="'+(S.seen[i]?'seen':'')+'" '+(i===S.step?'aria-current="step"':'')+'>'+s.k+'<small>'+s.t+'</small></button></li>'}).join('');
+}
+function show(i,keepScroll){
+  S.step=i;S.seen[i]=true;
+  $('#view').innerHTML=VIEWS[i]();
+  renderSteps();
+  $('#back').disabled=i===0;
+  $('#next').disabled=i===SEC.length-1;
+  $('#next').textContent=i===SEC.length-2?'Last section':'Next section';
+  if(!keepScroll)window.scrollTo(0,0);
+  if(i===5)results();
+  if(i===0&&S.pre)restore('pre');
+  if(i===5&&S.post)restore('post');
+}
+function restore(kind){
+  var a=S[kind],f=$('#sv-'+kind);if(!f||!a)return;
+  a.forEach(function(v,i){var r=f.querySelector('input[name="'+kind+i+'"][value="'+v+'"]');if(r)r.checked=true});
+  var m=$('#sv-ok-'+kind);m.hidden=false;m.textContent='Saved for this demo.';
+}
+function results(){
+  var box=$('#results');if(!box)return;
+  if(!S.post){box.innerHTML='';return}
+  var h='<div class="msg"><b>Your results</b></div><div class="bars">';
+  SHORT.forEach(function(n,i){
+    h+='<div class="bar"><b>'+n+'</b>';
+    if(S.pre) h+='<div class="bl"><span>Before</span><div class="track"><div class="fill pre" style="width:'+(S.pre[i]/5*100)+'%"></div></div><span class="n">'+S.pre[i]+'</span></div>';
+    h+='<div class="bl"><span>After</span><div class="track"><div class="fill post" style="width:'+(S.post[i]/5*100)+'%"></div></div><span class="n">'+S.post[i]+'</span></div></div>';
+  });
+  h+='</div>';
+  if(S.pre){
+    var a=S.pre.reduce(function(x,y){return x+y},0)/6,b=S.post.reduce(function(x,y){return x+y},0)/6;
+    h+='<p class="scoreline">Average rating: '+a.toFixed(1)+' before, '+b.toFixed(1)+' after.</p>';
+  }else h+='<p class="demo-note">Go back to 1.0 and complete the before-survey to see a comparison.</p>';
+  h+='<p class="demo-note">In the real workshop, these ratings are compared as averages, together with written comments, to see what worked and what needs more time.</p>';
+  box.innerHTML=h;
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined){show(+t.dataset.go);return}
+  if(t.classList.contains('opt')){
+    var ask_=t.closest('.ask');if(ask_.dataset.done)return;ask_.dataset.done='1';
+    var ok=t.dataset.ok==='1';
+    ask_.querySelectorAll('.opt').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('right')});
+    if(!ok)t.classList.add('wrong');
+    var fb=ask_.querySelector('.fb');fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');
+    fb.textContent=(ok?'Right. ':'Not quite. ')+t.querySelector('.fbtxt').textContent;
+    if(ask_.dataset.quiz){S.quiz.ans++;if(ok)S.quiz.right++;
+      if(S.quiz.ans===4)$('#qs').textContent='Quiz score: '+S.quiz.right+' of 4';}
+    return;
+  }
+  if(t.classList.contains('line')&&!t.disabled){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');return}
+  if(t.dataset.reveal){
+    var set=document.querySelector('[data-set="'+t.dataset.reveal+'"]'),hit=0,tot=0,wr=0;
+    set.querySelectorAll('.line').forEach(function(l){
+      var flag=l.dataset.flag==='1',on=l.getAttribute('aria-pressed')==='true';
+      l.disabled=true;
+      if(flag){tot++;l.classList.add(on?'hit':'miss');if(on)hit++;l.querySelector('.why').hidden=false;
+        l.querySelector('.why').textContent=(on?'Found it. ':'Missed. ')+l.querySelector('.why').textContent+' ['+l.dataset.tag+']';}
+      else if(on){wr++;l.classList.add('false');var w=l.querySelector('.why');w.hidden=false;w.textContent='Not a warning sign on its own.'}
+    });
+    t.disabled=true;
+    $('#sc-'+t.dataset.reveal).textContent='You found '+hit+' of '+tot+(wr?'; '+wr+' tapped by mistake.':'.');
+    return;
+  }
+  if(t.closest('#ck')){
+    t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');
+    var n=document.querySelectorAll('#ck [aria-pressed="true"]').length;
+    t.querySelector('.box').textContent=t.getAttribute('aria-pressed')==='true'?'✓':'';
+    $('#ckc').textContent=n+' of 5 steps ticked'+(n===5?'. Pause before you pay.':'');
+    return;
+  }
+  if(t.dataset.sample){
+    var kind=t.dataset.sample,vals=kind==='pre'?[2,2,3,3,2,3]:[4,4,5,5,4,5];
+    vals.forEach(function(v,i){var r=document.querySelector('input[name="'+kind+i+'"][value="'+v+'"]');if(r)r.checked=true});
+    return;
+  }
+});
+document.addEventListener('submit',function(e){
+  var f=e.target.closest('.sv');if(!f)return;e.preventDefault();
+  var kind=f.dataset.kind,vals=[],miss=0;
+  SURVEY.forEach(function(q,i){var r=f.querySelector('input[name="'+kind+i+'"]:checked');if(r)vals.push(+r.value);else{vals.push(0);miss++}});
+  var m=$('#sv-ok-'+kind);m.hidden=false;
+  if(miss){m.className='fb bad';m.textContent='Please answer all six statements. '+miss+' left.';return}
+  S[kind]=vals;m.className='fb ok';m.textContent='Saved for this demo. Nothing leaves this page.';
+  if(kind==='post')results();
+});
+$('#back').addEventListener('click',function(){if(S.step>0)show(S.step-1)});
+$('#next').addEventListener('click',function(){if(S.step<SEC.length-1)show(S.step+1)});
+show(0,true);
+})();
+</script>
+
+</body></html>
